@@ -15,7 +15,38 @@ client.connect().then(() => {
 });
 
 const app = express();
+
+// Enable CORS
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
+    if (req.method === "OPTIONS") {
+        return res.sendStatus(200);
+    }
+    next();
+});
+
 app.use(express.json());
+
+// Root & Health check
+app.get("/", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        service: "fsd-mongodb-express-app",
+        message: "MongoDB Express Books API is running successfully!",
+        endpoints: {
+            getAllBooks: "GET /api/v1/books",
+            getBookById: "GET /api/v1/books/:id",
+            createBook: "POST /api/v1/books",
+            health: "GET /health"
+        }
+    });
+});
+
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
 
 //CURD
 //create POST http://localhost:8080/api/v1/books

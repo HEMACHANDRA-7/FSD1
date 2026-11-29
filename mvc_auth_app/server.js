@@ -33,6 +33,9 @@ app.get("/", (req, res) => {
         message: "Todo API is running"
     });
 });
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
 
 // User authentication routes
 app.use("/api/users", userRoutes);

@@ -2,8 +2,38 @@ import express from 'express';
 
 const app = express();
 
+// Enable CORS
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept, Authorization");
+    if (req.method === "OPTIONS") {
+        return res.sendStatus(200);
+    }
+    next();
+});
+
 // Middleware to parse JSON request body
 app.use(express.json());
+
+// Root & Health check endpoints
+app.get("/", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        service: "fsd-non-persistent-app",
+        message: "Non-Persistent Products API is running successfully!",
+        endpoints: {
+            getAllProducts: "GET /products",
+            getProductById: "GET /products/:id",
+            createProduct: "POST /products",
+            health: "GET /health"
+        }
+    });
+});
+
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
 
 const products = [];
 

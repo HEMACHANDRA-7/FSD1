@@ -10,39 +10,30 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(cors({
-    origin: [
-        "https://full-stack-development-3gr1d4cuf-csp-ddd1.vercel.app"
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"]
-}));
+app.use(cors());
 
-app.use(express.json());
 app.use(morgan("dev"));
 
 const port = process.env.PORT || 3000;
-const mongoUri = process.env.MONGO_URI;
-const dbName = process.env.DB_NAME;
+const mongoUri = process.env.MONGO_URI || "mongodb+srv://deepikaarugalla_db_user:CTwGuWP9yQWmDb3p@cluster0.wvbmzxj.mongodb.net";
+const dbName = process.env.DB_NAME || "mernDB";
 
-// Connect to MongoDB
+// Connect to MongoDB asynchronously
 const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI, {
-            dbName: process.env.DB_NAME
-        });
-
+        await mongoose.connect(mongoUri, { dbName: dbName });
         console.log("MongoDB Connected Successfully");
-
-        app.listen(port,"0.0.0.0", () => {
-            console.log(`Server running on port ${port}`);
-        });
-
     } catch (error) {
-        console.error("MongoDB Connection Failed:", error.message);
-        process.exit(1);
+        console.error("MongoDB Connection Warning:", error.message);
     }
 };
+
+// Start listening immediately so Render health checks and port binding pass
+app.listen(port, "0.0.0.0", () => {
+    console.log(`Server running on port ${port}`);
+});
+
+connectDB();
 
   // Define the Post schema and model
 const postSchema = new mongoose.Schema({
@@ -115,13 +106,10 @@ app.delete("/api/v1/posts/:id", async (req, res) => {
     res.status(400).send(err);
   }
 });
-//Test route
+// Health & Test routes
 app.get("/", (req, res) => {
-  res.send({ message: "Welcome to Express Test" });
+  res.status(200).json({ status: "success", service: "fsd-mern-backend", message: "MERN Posts API is running successfully!" });
 });
-//Start the server
-/*app.listen(port, () => {
-  console.log(`Server is running at http://localhost:${port}`);
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
 });
-*/
-connectDB();

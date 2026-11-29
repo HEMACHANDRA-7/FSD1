@@ -91,6 +91,9 @@ app.delete("/api/v1/movie/:id",(req,res)=>{
 app.get("/",(req,res)=>{
     res.status(200).json({message:"Movie APi server running"});
 });
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
 
 app.listen(port,()=>{
     console.log(`server is running on http://localhost:${port}`);

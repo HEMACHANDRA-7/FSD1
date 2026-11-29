@@ -18,6 +18,9 @@ app.get("/", (req, res) => {
         message: "Movie API server is running"
     });
 });
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
 
 // Movie API routes
 app.use("/api/v1/movie", movieRoutes);

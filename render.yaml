@@ -7,6 +7,7 @@ services:
     rootDir: File-persistent-app
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
@@ -19,6 +20,7 @@ services:
     rootDir: Non-persistent-app
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
@@ -31,6 +33,7 @@ services:
     rootDir: express_middleware_api
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
@@ -43,6 +46,7 @@ services:
     rootDir: mongodb-express-app
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
@@ -59,6 +63,7 @@ services:
     rootDir: mongoose_express_app
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
@@ -75,6 +80,7 @@ services:
     rootDir: mvc_auth_app
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
@@ -93,6 +99,7 @@ services:
     rootDir: mvc_express_app
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
@@ -109,6 +116,7 @@ services:
     rootDir: template-engine-ejs-app
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000
@@ -125,6 +133,7 @@ services:
     rootDir: mern-crud-app/mern-crud-app-main/backend
     buildCommand: npm install
     startCommand: node server.js
+    healthCheckPath: /health
     envVars:
       - key: PORT
         value: 10000

@@ -26,6 +26,7 @@ app.use(express.urlencoded({ extended: true }));
 app.get("/product-form", createProductForm);
 // Route to handle adding a new product
 app.post("/add-product", createProduct);
+app.get("/health", (req, res) => res.status(200).send("OK"));
 
 // Route to display all products
 app.get("/", readProducts);

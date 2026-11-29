@@ -40,6 +40,26 @@ const validatePatient=(req,res,next)=>{
     next();
 };
 app.use(logger);
+
+// Root & Health check endpoints
+app.get("/", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        service: "fsd-express-middleware-api",
+        message: "Express Middleware API is running successfully!",
+        endpoints: {
+            getAllPatients: "GET /api/v1/patients",
+            getPatientById: "GET /api/v1/patients/:id",
+            createPatient: "POST /api/v1/patients",
+            health: "GET /health"
+        }
+    });
+});
+
+app.get("/health", (req, res) => {
+    res.status(200).send("OK");
+});
+
 //CRUD
 //POST - Create: http://localhost:6500/api/v1/patients
 app.post("/api/v1/patients",validatePatient,(req,res)=>{
