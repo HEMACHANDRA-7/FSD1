@@ -175,7 +175,19 @@ app.put("/api/v1/faculty/:id", (req, res) => {
 });
 
 // ==================================================
-// 5. DELETE - Delete faculty by ID
+// 5. DELETE ALL - Clear entire faculty data
+// URL: /api/v1/faculty
+// ==================================================
+app.delete("/api/v1/faculty", (req, res) => {
+    writeData([]);
+    res.status(200).json({
+        message: "All faculty records cleared successfully",
+        data: []
+    });
+});
+
+// ==================================================
+// 6. DELETE - Delete faculty by ID
 // URL: /api/v1/faculty/:id
 // ==================================================
 app.delete("/api/v1/faculty/:id", (req, res) => {
